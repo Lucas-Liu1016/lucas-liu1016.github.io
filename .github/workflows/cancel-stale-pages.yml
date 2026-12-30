@@ -1,11 +1,12 @@
 name: Cancel stale Pages deploy
-on:
-  push:
+on: [push, workflow_dispatch]
+permissions:
+  actions: write
 jobs:
   cancel:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Cancel any stale macOS Pages deployment run in the shared concurrency group."
-concurrency:
-  group: pages-deploy-macos
-  cancel-in-progress: true
+      - name: Cancel old macOS Pages run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/runs/52838742862/cancel || true
