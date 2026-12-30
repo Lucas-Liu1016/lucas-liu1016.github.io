@@ -11,13 +11,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-deploy
+  group: pages-deploy-direct
   cancel-in-progress: false
 
 jobs:
   deploy:
     environment:
-      name: github-pages
+      name: github-pages-deploy
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     steps:
