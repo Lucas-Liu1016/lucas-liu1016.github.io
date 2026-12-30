@@ -11,15 +11,15 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-deploy-macos
+  group: pages
   cancel-in-progress: false
 
 jobs:
   deploy:
     environment:
-      name: github-pages-deploy-macos
+      name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
