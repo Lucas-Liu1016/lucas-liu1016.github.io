@@ -1,0 +1,11 @@
+name: Cancel stale Pages deploy
+on:
+  push:
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Cancel any stale macOS Pages deployment run in the shared concurrency group."
+concurrency:
+  group: pages-deploy-macos
+  cancel-in-progress: true
