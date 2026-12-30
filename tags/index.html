@@ -1,215 +1,290 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8" />
-    <title>标签 | Lucas_Blog</title>
-    <meta name="author" content="Lucas" />
-    <meta name="description" content="你好" />
-    <meta name="keywords" content="" />
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    />
-    <link rel="icon" href="/images/favicon.png" />
-    
-    <link rel="canonical" href="https://lucas-liu1016.github.io/tags/" />
-    <link rel="alternate" type="application/atom+xml" title="Lucas_Blog" href="/atom.xml" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lucas_Blog" />
-    <meta property="og:title" content="标签 | Lucas_Blog" />
-    <meta property="og:description" content="你好" />
-    <meta property="og:url" content="https://lucas-liu1016.github.io/tags/" />
-    <meta property="og:image" content="https://lucas-liu1016.github.io/images/og-image.jpg" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="标签 | Lucas_Blog" />
-    <meta name="twitter:description" content="你好" />
-    <meta name="twitter:image" content="https://lucas-liu1016.github.io/images/og-image.jpg" />
-    <link rel="preconnect" href="https://s4.zstatic.net" />
-<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
-<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-<link rel="preconnect" href="https://fonts.googleapis.cn" />
-<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
-<link
-    rel="stylesheet"
-    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
-/>
-<script> const mixins = {}; </script>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7ed">
+  <title>标签 · Lucas_Blog</title>
+  <meta name="description" content="按关键词浏览全部文章标签。">
+  
+  <meta name="author" content="Lucas">
+  <link rel="canonical" href="https://lucas-liu1016.github.io/tags/">
 
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas_Blog">
+  <meta property="og:title" content="标签 · Lucas_Blog">
+  <meta property="og:description" content="按关键词浏览全部文章标签。">
+  <meta property="og:url" content="https://lucas-liu1016.github.io/tags/">
+  <meta property="og:image" content="https://lucas-liu1016.github.io/images/og-cover.png">
+  <meta property="og:locale" content="zh_CN">
+  
+  
+  
 
-<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
-<link
-    rel="stylesheet"
-    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
-/>
-<script src="/js/lib/highlight.js"></script>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="标签 · Lucas_Blog">
+  <meta name="twitter:description" content="按关键词浏览全部文章标签。">
+  <meta name="twitter:image" content="https://lucas-liu1016.github.io/images/og-cover.png">
 
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Lucas_Blog" href="/atom.xml">
+  <meta name="atlas-search-index" content="/search.json">
+  
+<link rel="stylesheet" href="/css/atlas.css">
 
-
-<script src="/js/lib/preview.js"></script>
-
-
-
-
-
-<link rel="stylesheet" href="/css/main.css" />
 
 <meta name="generator" content="Hexo 8.1.2"></head>
-<body>
-    <div id="layout">
-        <transition name="fade">
-            <div id="loading" v-show="loading">
-                <div id="loading-circle">
-                    <h2>加载中</h2>
-                    <p>加载过慢请开启缓存 浏览器默认开启</p>
-                    <img src="/images/loading.gif" />
-                </div>
-            </div>
-        </transition>
-        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
-    <nav id="desktop-menu">
-        <a class="title" href="/">
-            <span>LUCAS_BLOG</span>
-        </a>
-        
-        <a href="/">
-            <i class="fa-solid fa-house fa-fw"></i>
-            <span>&ensp;首页</span>
-        </a>
-        
-        <a href="/about">
-            <i class="fa-solid fa-id-card fa-fw"></i>
-            <span>&ensp;关于</span>
-        </a>
-        
-        <a href="/archives">
-            <i class="fa-solid fa-box-archive fa-fw"></i>
-            <span>&ensp;归档</span>
-        </a>
-        
-        <a href="/categories">
-            <i class="fa-solid fa-bookmark fa-fw"></i>
-            <span>&ensp;分类</span>
-        </a>
-        
-        <a href="/tags">
-            <i class="fa-solid fa-tags fa-fw"></i>
-            <span>&ensp;标签</span>
-        </a>
-        
-    </nav>
-    <nav id="mobile-menu">
-        <div class="title" @click="showMenuItems = !showMenuItems">
-            <i class="fa-solid fa-bars fa-fw"></i>
-            <span>&emsp;LUCAS_BLOG</span>
-        </div>
-        <transition name="slide">
-            <div class="items" v-show="showMenuItems">
-                
-                <a href="/">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-house fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">首页</div>
-                    </div>
-                </a>
-                
-                <a href="/about">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-id-card fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">关于</div>
-                    </div>
-                </a>
-                
-                <a href="/archives">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-box-archive fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">归档</div>
-                    </div>
-                </a>
-                
-                <a href="/categories">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-bookmark fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">分类</div>
-                    </div>
-                </a>
-                
-                <a href="/tags">
-                    <div class="item">
-                        <div style="min-width: 20px; max-width: 50px; width: 10%">
-                            <i class="fa-solid fa-tags fa-fw"></i>
-                        </div>
-                        <div style="min-width: 100px; max-width: 150%; width: 20%">标签</div>
-                    </div>
-                </a>
-                
-            </div>
-        </transition>
-    </nav>
-</div>
-<transition name="fade">
-    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
-</transition>
+<body id="top" class="atlas">
+  <a class="skip-link" href="#main">跳到正文</a>
 
-        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
-            <div id="archives">
+  
+<aside id="sidebar" class="sidebar" aria-label="站点侧栏" data-sidebar>
+  <button class="sidebar-close" type="button" data-sidebar-close aria-label="关闭目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  
+  <div class="sidebar-search" data-search-root>
+    <div class="search-head">
+      <span class="search-label">搜索</span>
+      <span class="search-hint">按 <kbd>/</kbd> 快速检索</span>
+    </div>
+    <form class="search-form" role="search" data-search-form>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input
+        id="site-search"
+        class="search-input"
+        type="search"
+        name="q"
+        placeholder="搜索文章与页面…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="搜索文章与页面"
+        aria-controls="search-panel"
+        aria-expanded="false"
+        data-search-input
+        data-limit="8"
+      >
+      <button class="search-clear" type="button" data-search-clear aria-label="清空搜索" hidden>×</button>
+    </form>
+    <div class="search-panel" id="search-panel" data-search-panel hidden>
+      <p class="search-status" data-search-status aria-live="polite"></p>
+      <ul class="search-results" data-search-results></ul>
+    </div>
+    <p class="search-foot">搜索标题、标签与正文</p>
+  </div>
+  
+
+  <div class="sidebar-body">
     
-    <div class="categories-tags">
+    <nav class="sidebar-nav" aria-label="站内导航">
+      <div class="sidebar-nav-head">
+        <p class="sidebar-nav-kicker">NAVIGATION</p>
+        <h2 class="sidebar-nav-title">站内导航</h2>
+      </div>
+      <ul class="sidebar-nav-list">
         
+        <li>
+          <a href="/about/#关于我">
+            <span>关于我</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
         
+        <li>
+          <a href="/archives/">
+            <span>归档</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
         
-        <span>
-            <a href="/tags/%E9%93%81%E8%B7%AF/" style="background: #6b93b8">
-                <span class="icon">
-                    <i class="fa-solid fa-tags fa-fw"></i>
-                </span>
-                铁路
+        <li>
+          <a href="/links/">
+            <span>友情链接</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/about/#联系我">
+            <span>联系方式</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/categories/">
+            <span>分类</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        
+        <li>
+          <a href="/tags/" aria-current="page">
+            <span>标签</span>
+            <span class="sidebar-nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        
+      </ul>
+    </nav>
+    
+
+    <div class="index-head">
+      <div>
+        <p class="index-kicker">INDEX</p>
+        <h2 class="index-title">目录索引</h2>
+      </div>
+      <span class="index-count" aria-label="共 1 篇文章">1</span>
+    </div>
+
+    
+      
+      <section class="index-group" aria-label="2026 年的文章">
+        <h3 class="index-year">2026<span>1 篇</span></h3>
+        <ul class="index-list">
+          
+          <li class="index-post">
+            <a href="/posts/chengkun-v6533/">
+              <time class="index-date" datetime="2026-12-29">12.29</time>
+              <span class="index-link">成昆小票车运转记 德昌——攀枝花南</span>
             </a>
-        </span>
-        
-        
-    </div>
+          </li>
+          
+        </ul>
+      </section>
+      
     
-</div>
 
-            <footer id="footer">
-    <div id="footer-wrap">
-        <div>
-            &copy;
-            2026 - 2026 Lucas_Blog
-            <span id="footer-icon">
-                <i class="fa-solid fa-font-awesome fa-fw"></i>
-            </span>
-            &commat;Lucas
-        </div>
-        <div>
-            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
-            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
-        </div>
+    
+    <section class="index-group index-pages" aria-label="页面">
+      <h3 class="index-year index-pages-title">页面<span>2</span></h3>
+      <ul class="index-list">
         
+        <li class="index-post">
+          <a href="/about/">
+            <span class="index-date">PAGE</span>
+            <span class="index-link">关于</span>
+          </a>
+        </li>
+        
+        <li class="index-post">
+          <a href="/links/">
+            <span class="index-date">PAGE</span>
+            <span class="index-link">友情链接</span>
+          </a>
+        </li>
+        
+      </ul>
+    </section>
+    
+
+    <div class="sidebar-foot">
+      <div class="sidebar-foot-row">
+        <span>© 2026-2027 Lucas</span>
+        <a href="/atom.xml/">RSS ↗</a>
+      </div>
+      <p class="sidebar-foot-note">慢慢走，慢慢记。</p>
     </div>
+  </div>
+</aside>
+
+  <div class="sidebar-overlay" data-sidebar-overlay aria-hidden="true"></div>
+
+  <div class="site-main">
+    
+<header class="topbar" data-topbar>
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Lucas_Blog 首页">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-text">
+        <span class="brand-name">Lucas_Blog</span>
+        <span class="brand-tagline">KUNMING,YUNNAN,CHINA</span>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="主导航">
+      
+      <a href="/">主页</a>
+      
+      <a href="/archives/">归档</a>
+      
+      <a href="/categories/">分类</a>
+      
+      <a href="/tags/" class="is-active" aria-current="page">标签</a>
+      
+      <a href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="topbar-tools">
+      
+      <button class="icon-btn" type="button" data-search-open aria-label="打开搜索">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      
+      <button class="icon-btn nav-toggle" type="button" data-sidebar-toggle aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+    <main id="main" class="site-content">
+      
+
+  
+<article class="collection">
+  <header class="page-header">
+    <p class="eyebrow">TAGS</p>
+    <h1 class="page-title">标签</h1>
+    <p class="page-lede">从一处细节、一座小城或一段铁路出发，重新进入这些文字。</p>
+    <p class="collection-count">1 个标签 · 1 篇文章</p>
+  </header>
+
+  
+  <div class="tag-cloud" aria-label="标签">
+    
+    <a class="tag-cloud-item" href="/tags/%E9%93%81%E8%B7%AF/" style="--tag-size: 1.72" aria-label="铁路，1 篇文章"><span class="hash" aria-hidden="true">#</span>铁路<sup>1</sup></a>
+    
+  </div>
+  <p class="tag-cloud-note">点击任意标签，查看这个主题下的全部文章。</p>
+  
+</article>
+
+
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-brand-mark" aria-hidden="true">◆</span>
+      <span>Lucas_Blog</span>
+    </div>
+    <p class="footer-note">慢慢走，慢慢记。</p>
+    <div class="footer-meta">
+      <span>© 2026-2027–2026 Lucas</span>
+      <a href="/atom.xml/">RSS 订阅 ↗</a>
+      <a href="#top" data-to-top>回到顶部 ↑</a>
+    </div>
+  </div>
 </footer>
 
-        </div>
-        
-        <transition name="fade">
-            <div id="preview" ref="preview" v-show="previewShow">
-                <img id="preview-content" ref="previewContent" />
-            </div>
-        </transition>
-        
-    </div>
-    <script src="/js/main.js"></script>
-    
+  </div>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="回到顶部 ↑">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script id="atlas-i18n" type="application/json">{"sidebarOpen":"打开目录","sidebarClose":"关闭目录","copy":"复制","copied":"已复制","copyFailed":"复制失败","copyAria":"复制代码","code":"代码","plaintext":"纯文本","untitled":"未命名","searchLoading":"正在搜索…","searchEmpty":"没有找到匹配结果，换个关键词试试。","searchError":"搜索索引暂时不可用，请稍后再试。","searchFoundOne":"找到 1 条结果。","searchFound":"找到 %s 条结果。","searchFoundLimited":"找到 %s 条结果，显示前 %s 条。","searchKindPost":"文章","searchKindPage":"页面"}</script>
+  
+<script src="/js/main.js"></script>
+
+  
+<script src="/js/search.js"></script>
+
 </body>
 </html>

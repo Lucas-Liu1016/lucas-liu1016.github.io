@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Atlas">
+  <rect width="64" height="64" rx="13" fill="#f9f7ed"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="#465a6b"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#b1ddf0" stroke-width="1.4"/>
+  <path d="M32 11l6 21-6 21-6-21z" fill="#b1ddf0"/>
+  <path d="M32 18l3.4 14-3.4 14-3.4-14z" fill="#465a6b"/>
+  <circle cx="32" cy="32" r="3" fill="#f9f7ed"/>
+  <path d="M32 8v5M32 51v5M8 32h5M51 32h5" stroke="#b1ddf0" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
